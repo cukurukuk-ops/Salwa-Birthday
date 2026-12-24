@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun, Salwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fcf8f5;
+      --maroon: #9e1b24;
+      --maroon-dark: #7a1219;
+      --pink-soft: #f9d8dc;
+      --pink-hover: #f4bec5;
+      --ink-dark: #1f1a1b;
+      --ink-muted: #6e5f62;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Subtle festive sparkles */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti-speck {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      opacity: 0.45;
+      animation: floatSlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-16px) scale(1.15); }
+    }
+
+    /* Music Button */
+    .music-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      background: #ffffff;
+      border: 1.5px solid var(--pink-soft);
+      color: var(--maroon);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(158, 27, 36, 0.08);
+    }
+
+    /* Stages */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 20px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeUp 0.55s ease forwards;
+    }
+    .stage.active {
+      display: flex;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       STAGE 1: OPENING GREETING & BOUQUET
+       ========================================= */
+    .title-script {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 24px;
+    }
+
+    .bouquet-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: gentleBounce 2.8s infinite ease-in-out;
+    }
+    .bouquet-btn:hover, .bouquet-btn:active {
+      transform: scale(1.07);
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .click-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink-muted);
+      margin-top: 22px;
+    }
+
+    /* =========================================
+       STAGE 2: 4-DIGIT PIN KEYPAD (2512)
+       ========================================= */
+    .code-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .code-hint {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .pin-boxes {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .pin-box {
+      width: 54px;
+      height: 64px;
+      border: 2.5px solid var(--maroon);
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .pin-box.active-slot {
+      box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.16);
+    }
+    .pin-box.filled {
+      background: var(--maroon);
+    }
+    .pin-box.filled::after {
+      content: '';
+      width: 11px;
+      height: 11px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 270px;
+      width: 100%;
+    }
+    .key-btn {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto;
+      border: none;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      color: var(--maroon);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+      box-shadow: 0 4px 10px rgba(158, 27, 36, 0.06);
+    }
+    .key-btn:active {
+      transform: scale(0.92);
+      background: var(--pink-hover);
+    }
+    .key-btn.action-key {
+      background: transparent;
+      box-shadow: none;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .pin-error {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--maroon);
+      font-weight: 500;
+      min-height: 20px;
+    }
+    .shake {
+      animation: shake 0.35s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* =========================================
+       STAGE 3: YEY YOU DID IT!
+       ========================================= */
+    .success-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .success-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+    .btn-pill-maroon {
+      background: var(--maroon);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      max-width: 310px;
+      box-shadow: 0 10px 24px rgba(158, 27, 36, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn-pill-maroon:hover {
+      background: var(--maroon-dark);
+    }
+    .btn-pill-maroon:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================
+       STAGE 4: RIBBON SCALLOPED LETTER & PHOTOS
+       ========================================= */
+    .stage-letter {
+      max-width: 480px;
+      padding-top: 28px;
+      padding-bottom: 48px;
+      text-align: left;
+    }
+
+    .ribbon-header {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .letter-wrapper {
+      position: relative;
+      background: #ffffff;
+      border: 4px solid var(--maroon);
+      border-radius: 34px;
+      padding: 46px 26px 34px 26px;
+      margin-top: 24px;
+      box-shadow: 0 14px 36px rgba(158, 27, 36, 0.1);
+    }
+
+    .letter-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1.5px dashed var(--pink-hover);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+
+    /* Top Coquette Ribbon Bow */
+    .top-bow {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 58px;
+      z-index: 5;
+    }
+
+    .typed-letter {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-dark);
+      white-space: pre-line;
+      min-height: 310px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skip-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--maroon);
+      background: var(--pink-soft);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Polaroid Strip at Bottom */
+    .polaroid-strip-section {
+      margin-top: 26px;
+      position: relative;
+      z-index: 3;
+    }
+    .strip-label {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      color: var(--maroon);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .polaroid-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .mini-polaroid {
+      background: #ffffff;
+      border: 1px solid #eadfe1;
+      padding: 8px 8px 22px 8px;
+      border-radius: 4px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+    .mini-polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .mini-polaroid:nth-child(2) { transform: rotate(2.5deg); }
+    .mini-polaroid:nth-child(3) { transform: rotate(2deg); }
+    .mini-polaroid:nth-child(4) { transform: rotate(-2.5deg); }
+
+    .mini-polaroid:hover, .mini-polaroid:active {
+      transform: rotate(0deg) scale(1.04);
+      z-index: 6;
+    }
+    .mini-polaroid::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    .mini-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f5ecee;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .mini-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: var(--ink-dark);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* Photo Zoom Modal */
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 27, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .photo-modal.open {
+      display: flex;
+    }
+    .modal-polaroid {
+      background: #ffffff;
+      padding: 14px 14px 28px 14px;
+      border-radius: 8px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.25s ease;
+    }
+    .modal-polaroid img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .modal-polaroid p {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      margin-top: 10px;
+      color: var(--maroon);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio Element (Mendukung lagu.mp3 & lagu.m4a) -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+    <source src="lagu.m4a" type="audio/mp4">
+    <source src="Lagu.mp3" type="audio/mpeg">
+    <source src="Lagu.m4a" type="audio/mp4">
+  </audio>
+
+  <div class="bg-decor" id="bg-decor"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <button class="music-pill" id="music-pill" onclick="toggleMusic()">
+    <span>♪</span>
+    <span id="music-text">Serta Mulia: Nyala</span>
+  </button>
+
+  <!-- STAGE 1: OPENING -->
+  <section class="stage active" id="stage-1">
+    <h1 class="title-script">aloo anak ayamm 🐤</h1>
+
+    <button class="bouquet-btn" onclick="goToStage(2)" aria-label="Buka Hadiah">
+      <svg width="210" height="220" viewBox="0 0 220 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45 85 L110 205 L175 85 L145 55 L75 55 Z" fill="#D8B494"/>
+        <path d="M55 90 L110 195 L165 90 Z" fill="#E6C7A8"/>
+        <ellipse cx="68" cy="78" rx="18" ry="10" transform="rotate(-30 68 78)" fill="#588157"/>
+        <ellipse cx="152" cy="78" rx="18" ry="10" transform="rotate(30 152 78)" fill="#588157"/>
+        <ellipse cx="110" cy="56" rx="16" ry="10" fill="#6A994E"/>
+        <circle cx="85" cy="78" r="22" fill="#B51D29"/>
+        <circle cx="85" cy="78" r="14" fill="#9E1B24"/>
+        <circle cx="85" cy="78" r="7" fill="#7A1219"/>
+        <circle cx="135" cy="78" r="22" fill="#C92A36"/>
+        <circle cx="135" cy="78" r="14" fill="#9E1B24"/>
+        <circle cx="135" cy="78" r="7" fill="#7A1219"/>
+        <circle cx="110" cy="68" r="24" fill="#D6323E"/>
+        <circle cx="110" cy="68" r="15" fill="#9E1B24"/>
+        <circle cx="110" cy="68" r="7" fill="#7A1219"/>
+        <circle cx="96" cy="100" r="21" fill="#C92A36"/>
+        <circle cx="96" cy="100" r="13" fill="#9E1B24"/>
+        <circle cx="124" cy="100" r="21" fill="#B51D29"/>
+        <circle cx="124" cy="100" r="13" fill="#9E1B24"/>
+        <path d="M52 102 L110 205 L110 132 Z" fill="#CFA582"/>
+        <path d="M168 102 L110 205 L110 132 Z" fill="#C29570"/>
+        <path d="M110 152 C88 135, 74 155, 96 164 Z" fill="#9E1B24"/>
+        <path d="M110 152 C132 135, 146 155, 124 164 Z" fill="#9E1B24"/>
+        <path d="M106 156 L92 188 L102 185 L110 160 Z" fill="#7A1219"/>
+        <path d="M114 156 L128 188 L118 185 L110 160 Z" fill="#7A1219"/>
+        <circle cx="110" cy="154" r="6" fill="#D6323E"/>
+      </svg>
+    </button>
+
+    <p class="click-hint">ketuk bunganya untuk lanjut ✨</p>
+  </section>
+
+  <!-- STAGE 2: PIN KEYPAD -->
+  <section class="stage" id="stage-2">
+    <h2 class="code-title">Masukkan Kode</h2>
+    <p class="code-hint">tebak tanggal 👀</p>
+
+    <div class="pin-boxes" id="pin-boxes">
+      <div class="pin-box active-slot"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+      <div class="pin-box"></div>
+    </div>
+
+    <div class="keypad-grid">
+      <button class="key-btn" onclick="pressDigit('1')">1</button>
+      <button class="key-btn" onclick="pressDigit('2')">2</button>
+      <button class="key-btn" onclick="pressDigit('3')">3</button>
+      <button class="key-btn" onclick="pressDigit('4')">4</button>
+      <button class="key-btn" onclick="pressDigit('5')">5</button>
+      <button class="key-btn" onclick="pressDigit('6')">6</button>
+      <button class="key-btn" onclick="pressDigit('7')">7</button>
+      <button class="key-btn" onclick="pressDigit('8')">8</button>
+      <button class="key-btn" onclick="pressDigit('9')">9</button>
+      <button class="key-btn action-key" onclick="clearPin()">Hapus</button>
+      <button class="key-btn" onclick="pressDigit('0')">0</button>
+      <button class="key-btn action-key" onclick="backspacePin()">⌫</button>
+    </div>
+
+    <div class="pin-error" id="pin-error"></div>
+  </section>
+
+  <!-- STAGE 3: SUCCESS -->
+  <section class="stage" id="stage-3">
+    <h2 class="success-title">Yey, berhasil! 🎉</h2>
+    <p class="success-sub">pinter banget sih kamu :)</p>
+    <button class="btn-pill-maroon" onclick="openSurpriseLetter()">buka hadiahnya di sini</button>
+  </section>
+
+  <!-- STAGE 4: RIBBON LETTER & POLAROIDS -->
+  <section class="stage stage-letter" id="stage-4">
+    <div class="ribbon-header">Selamat Ulang Tahun, Salwa 🎂</div>
+
+    <div class="letter-wrapper">
+      <svg class="top-bow" viewBox="0 0 140 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M65 36 C52 52, 42 64, 34 70 L46 72 C54 62, 62 48, 69 38 Z" fill="#9E1B24"/>
+        <path d="M75 36 C88 52, 98 64, 106 70 L94 72 C86 62, 78 48, 71 38 Z" fill="#9E1B24"/>
+        <path d="M68 32 C42 8, 14 18, 24 38 C32 52, 56 42, 68 34 Z" fill="#B51D29" stroke="#7A1219" stroke-width="2.5"/>
+        <path d="M72 32 C98 8, 126 18, 116 38 C108 52, 84 42, 72 34 Z" fill="#B51D29" stroke="#7A1219" stroke-width="2.5"/>
+        <rect x="62" y="25" width="16" height="16" rx="6" fill="#9E1B24" stroke="#7A1219" stroke-width="2.5"/>
+      </svg>
+
+      <div class="typed-letter" id="typed-letter"></div>
+      <button class="skip-link" id="skip-btn" onclick="skipTypewriter()">Tampilkan semua teks</button>
+
+      <!-- 4 Polaroid Photos Strip -->
+      <div class="polaroid-strip-section">
+        <div class="strip-label">potongan momen kita ♡ (ketuk foto)</div>
+        <div class="polaroid-row" id="polaroid-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO LIGHTBOX MODAL -->
+  <div class="photo-modal" id="photo-modal" onclick="closeModal()">
+    <div class="modal-polaroid" onclick="event.stopPropagation()">
+      <img id="modal-img" alt="Foto kenangan" />
+      <p id="modal-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================
+       0. FESTIVE BACKGROUND SPECKS
+       ========================================== */
+    function initDecor() {
+      const container = document.getElementById('bg-decor');
+      const colors = ['#9e1b24', '#f4a261', '#e76f51', '#f28482', '#ffd166'];
+      for (let i = 0; i < 26; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'confetti-speck';
+        dot.style.left = `${Math.random() * 98}%`;
+        dot.style.top = `${Math.random() * 98}%`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    /* ==========================================
+       1. DATA FOTO & SURAT
+       ========================================== */
+    const photosData = [
+      {
+        candidates: ["foto1.jpg", "Foto 1.jpg", "foto1.jpeg", "Foto 1.jpeg", "foto1.png", "Foto 1.png"],
+        caption: "Momen Pertama"
+      },
+      {
+        candidates: ["foto2.jpg", "Foto 2.jpg", "foto2.jpeg", "Foto 2.jpeg", "foto2.png", "Foto 2.png"],
+        caption: "Tawa Kecil"
+      },
+      {
+        candidates: ["foto3.jpg", "Foto 3.jpg", "foto3.jpeg", "Foto 3.jpeg", "foto3.png", "Foto 3.png"],
+        caption: "Langkah Bersama"
+      },
+      {
+        candidates: ["foto4.jpg", "Foto 4.jpg", "foto4.jpeg", "Foto 4.jpeg", "foto4.png", "Foto 4.png"],
+        caption: "Babak Baru"
+      }
+    ];
+
+    const letterText = `Selamat Ulang Tahun, Salwa.
+
+Di hari yang baru ini, semoga semesta selalu menghadirkan hal-hal sederhana yang membuatmu tersenyum. Sehangat kopi di pagi hari, setenang sore yang teduh, dan sebahagia seporsi nasi goreng di ujung hari bersamaku.
+
+Terima kasih sudah tumbuh menjadi pribadi yang tangguh seperti pohon willow. Tetap lentur menari saat angin kencang menerpa, namun selalu punya akar yang kuat untuk berdiri. Dalam setiap tawa yang lepas maupun langkah yang sempat ragu, semoga kamu selalu tahu bahwa kamu tidak pernah berjalan sendirian.
+
+Semoga di usia yang baru ini, setiap doa baikmu menemukan jalannya, dan langkahmu selalu dimudahkan menuju segala hal yang kamu impikan.
+
+Selamat merayakan hidupmu hari ini.
+
+Romi`;
+
+    /* ==========================================
+       2. AUDIO PLAYER (lagu.mp3 / lagu.m4a)
+       ========================================== */
+    const bgAudio = document.getElementById('bg-audio');
+    let isMusicPlaying = false;
+
+    function startBackgroundAudio() {
+      document.getElementById('music-pill').style.display = 'flex';
+      bgAudio.volume = 0.05;
+      const playPromise = bgAudio.play();
+
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isMusicPlaying = true;
+          document.getElementById('music-text').textContent = 'Serta Mulia: Nyala';
+          // Smooth fade-in volume
+          let vol = 0.05;
+          const fadeTimer = setInterval(() => {
+            if (vol < 0.85) {
+              vol = Math.min(0.85, vol + 0.08);
+              bgAudio.volume = vol;
+            } else {
+              clearInterval(fadeTimer);
+            }
+          }, 180);
+        }).catch(() => {
+          isMusicPlaying = false;
+          document.getElementById('music-text').textContent = 'Ketuk untuk Musik';
+        });
+      }
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgAudio.pause();
+        isMusicPlaying = false;
+        document.getElementById('music-text').textContent = 'Serta Mulia: Mati';
+      } else {
+        bgAudio.volume = 0.85;
+        bgAudio.play();
+        isMusicPlaying = true;
+        document.getElementById('music-text').textContent = 'Serta Mulia: Nyala';
+      }
+    }
+
+    /* ==========================================
+       3. KEYPAD PIN LOGIC (KODE: 2512)
+       ========================================== */
+    let currentPin = "";
+    const CORRECT_PIN = "2512";
+
+    function updatePinUI() {
+      const boxes = document.querySelectorAll('.pin-box');
+      boxes.forEach((box, idx) => {
+        box.classList.remove('filled', 'active-slot');
+        if (idx < currentPin.length) {
+          box.classList.add('filled');
+        } else if (idx === currentPin.length) {
+          box.classList.add('active-slot');
+        }
+      });
+    }
+
+    function pressDigit(digit) {
+      if (currentPin.length >= 4) return;
+      document.getElementById('pin-error').textContent = "";
+      currentPin += digit;
+      updatePinUI();
+
+      if (currentPin.length === 4) {
+        setTimeout(() => {
+          if (currentPin === CORRECT_PIN) {
+            launchConfetti();
+            goToStage(3);
+          } else {
+            const boxContainer = document.getElementById('pin-boxes');
+            document.getElementById('pin-error').textContent = "Kodenya belum tepat, coba tebak tanggal lahir kamu 👀";
+            boxContainer.classList.remove('shake');
+            void boxContainer.offsetWidth;
+            boxContainer.classList.add('shake');
+            currentPin = "";
+            setTimeout(updatePinUI, 350);
+          }
+        }, 220);
+      }
+    }
+
+    function backspacePin() {
+      currentPin = currentPin.slice(0, -1);
+      updatePinUI();
+    }
+
+    function clearPin() {
+      currentPin = "";
+      document.getElementById('pin-error').textContent = "";
+      updatePinUI();
+    }
+
+    /* ==========================================
+       4. NAVIGATION, TYPEWRITER & POLAROIDS
+       ========================================== */
+    function goToStage(num) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSurpriseLetter() {
+      startBackgroundAudio();
+      renderPolaroidStrip();
+      goToStage(4);
+      startTypewriter();
+    }
+
+    let typeTimer = null;
+    let charIdx = 0;
+
+    function startTypewriter() {
+      const el = document.getElementById('typed-letter');
+      el.textContent = '';
+      charIdx = 0;
+      clearInterval(typeTimer);
+
+      typeTimer = setInterval(() => {
+        if (charIdx < letterText.length) {
+          el.textContent += letterText.charAt(charIdx);
+          charIdx++;
+        } else {
+          clearInterval(typeTimer);
+          document.getElementById('skip-btn').style.display = 'none';
+        }
+      }, 28);
+    }
+
+    function skipTypewriter() {
+      clearInterval(typeTimer);
+      document.getElementById('typed-letter').textContent = letterText;
+      document.getElementById('skip-btn').style.display = 'none';
+    }
+
+    function loadImageWithFallback(imgEl, candidates, idx = 0) {
+      if (idx >= candidates.length) {
+        imgEl.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="%23f9d8dc"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%239e1b24" font-family="sans-serif" font-size="13">Foto belum terbaca</text></svg>`;
+        return;
+      }
+      imgEl.onerror = () => loadImageWithFallback(imgEl, candidates, idx + 1);
+      imgEl.src = candidates[idx];
+    }
+
+    function renderPolaroidStrip() {
+      const row = document.getElementById('polaroid-row');
+      row.innerHTML = '';
+
+      photosData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'mini-polaroid';
+        card.innerHTML = `
+          <div class="mini-frame"><img alt="${item.caption}" /></div>
+          <div class="mini-cap">${item.caption}</div>
+        `;
+        const imgEl = card.querySelector('img');
+        loadImageWithFallback(imgEl, item.candidates);
+
+        card.onclick = () => {
+          document.getElementById('modal-img').src = imgEl.src;
+          document.getElementById('modal-cap').textContent = item.caption;
+          document.getElementById('photo-modal').classList.add('open');
+        };
+
+        row.appendChild(card);
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('photo-modal').classList.remove('open');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#9e1b24', '#f4a261', '#ffd166', '#f28482', '#cdb4db'];
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3 + 2,
+        vx: Math.random() * 2 - 1,
+        angle: Math.random() * 360
+      }));
+
+      let frame = 0;
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += 3;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 240) {
+          requestAnimationFrame(update);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      update();
+    }
+
+    initDecor();
+  </script>
+</body>
+</html>
