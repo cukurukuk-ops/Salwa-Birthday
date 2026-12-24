@@ -343,7 +343,7 @@
       z-index: 3;
     }
 
-    /* Polaroid Strip at Bottom */
+    /* Polaroid Strip at Bottom (Tanpa Teks Bawah) */
     .polaroid-strip-section {
       margin-top: 26px;
       position: relative;
@@ -354,7 +354,7 @@
       font-size: 22px;
       color: var(--maroon);
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .polaroid-row {
       display: grid;
@@ -364,7 +364,7 @@
     .mini-polaroid {
       background: #ffffff;
       border: 1px solid #eadfe1;
-      padding: 8px 8px 22px 8px;
+      padding: 8px 8px 24px 8px;
       border-radius: 4px;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
       cursor: pointer;
@@ -406,13 +406,6 @@
       object-fit: cover;
       display: block;
     }
-    .mini-cap {
-      font-family: 'Caveat', cursive;
-      font-size: 17px;
-      color: var(--ink-dark);
-      text-align: center;
-      margin-top: 6px;
-    }
 
     /* Photo Zoom Modal */
     .photo-modal {
@@ -440,15 +433,10 @@
     }
     .modal-polaroid img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 70vh;
       object-fit: cover;
       border-radius: 4px;
-    }
-    .modal-polaroid p {
-      font-family: 'Caveat', cursive;
-      font-size: 24px;
-      margin-top: 10px;
-      color: var(--maroon);
+      display: block;
     }
 
     #confetti-canvas {
@@ -461,7 +449,7 @@
 </head>
 <body>
 
-  <!-- Background Audio Element (Mendukung lagu.mp3 & lagu.m4a) -->
+  <!-- Background Audio Element -->
   <audio id="bg-audio" loop preload="auto">
     <source src="lagu.mp3" type="audio/mpeg">
     <source src="lagu.m4a" type="audio/mp4">
@@ -579,7 +567,6 @@
   <div class="photo-modal" id="photo-modal" onclick="closeModal()">
     <div class="modal-polaroid" onclick="event.stopPropagation()">
       <img id="modal-img" alt="Foto kenangan" />
-      <p id="modal-cap"></p>
     </div>
   </div>
 
@@ -605,22 +592,10 @@
        1. DATA FOTO & SURAT
        ========================================== */
     const photosData = [
-      {
-        candidates: ["foto1.jpg", "Foto 1.jpg", "foto1.jpeg", "Foto 1.jpeg", "foto1.png", "Foto 1.png"],
-        caption: "Momen Pertama"
-      },
-      {
-        candidates: ["foto2.jpg", "Foto 2.jpg", "foto2.jpeg", "Foto 2.jpeg", "foto2.png", "Foto 2.png"],
-        caption: "Tawa Kecil"
-      },
-      {
-        candidates: ["foto3.jpg", "Foto 3.jpg", "foto3.jpeg", "Foto 3.jpeg", "foto3.png", "Foto 3.png"],
-        caption: "Langkah Bersama"
-      },
-      {
-        candidates: ["foto4.jpg", "Foto 4.jpg", "foto4.jpeg", "Foto 4.jpeg", "foto4.png", "Foto 4.png"],
-        caption: "Babak Baru"
-      }
+      { candidates: ["foto1.jpg", "Foto 1.jpg", "foto1.jpeg", "Foto 1.jpeg", "foto1.png", "Foto 1.png"] },
+      { candidates: ["foto2.jpg", "Foto 2.jpg", "foto2.jpeg", "Foto 2.jpeg", "foto2.png", "Foto 2.png"] },
+      { candidates: ["foto3.jpg", "Foto 3.jpg", "foto3.jpeg", "Foto 3.jpeg", "foto3.png", "Foto 3.png"] },
+      { candidates: ["foto4.jpg", "Foto 4.jpg", "foto4.jpeg", "Foto 4.jpeg", "foto4.png", "Foto 4.png"] }
     ];
 
     const letterText = `Selamat Ulang Tahun, Salwa.
@@ -650,7 +625,6 @@ Romi`;
         playPromise.then(() => {
           isMusicPlaying = true;
           document.getElementById('music-text').textContent = 'Serta Mulia: Nyala';
-          // Smooth fade-in volume
           let vol = 0.05;
           const fadeTimer = setInterval(() => {
             if (vol < 0.85) {
@@ -788,19 +762,17 @@ Romi`;
       const row = document.getElementById('polaroid-row');
       row.innerHTML = '';
 
-      photosData.forEach(item => {
+      photosData.forEach((item, i) => {
         const card = document.createElement('div');
         card.className = 'mini-polaroid';
         card.innerHTML = `
-          <div class="mini-frame"><img alt="${item.caption}" /></div>
-          <div class="mini-cap">${item.caption}</div>
+          <div class="mini-frame"><img alt="Momen ${i + 1}" /></div>
         `;
         const imgEl = card.querySelector('img');
         loadImageWithFallback(imgEl, item.candidates);
 
         card.onclick = () => {
           document.getElementById('modal-img').src = imgEl.src;
-          document.getElementById('modal-cap').textContent = item.caption;
           document.getElementById('photo-modal').classList.add('open');
         };
 
